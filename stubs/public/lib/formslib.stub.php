@@ -710,7 +710,7 @@ class MoodleQuickForm extends HTML_QuickForm_DHTMLRulesTableless
      *
      * If you set a header element to advanced then all elements it contains will also be set as advanced.
      *
-     * @param string $elementName group or element name (not the element name of something inside a group).
+     * @param string|null $elementName group or element name (not the element name of something inside a group).
      * @param bool $advanced default true sets the element to advanced. False removes advanced mark.
      */
     function setAdvanced($elementName, $advanced = true)

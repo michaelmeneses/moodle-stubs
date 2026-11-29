@@ -575,6 +575,11 @@ class question_classified_response
     public function __construct($responseclassid, $response, $fraction)
     {
     }
+    /**
+     * Create a classified response representing no response.
+     *
+     * @return question_classified_response
+     */
     public static function no_response()
     {
     }

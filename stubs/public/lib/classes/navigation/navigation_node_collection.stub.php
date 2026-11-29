@@ -74,7 +74,7 @@ namespace core\navigation {
          * Adds a navigation node to the collection.
          *
          * @param navigation_node $node Node to add
-         * @param string $beforekey If specified, adds before a node with this key,
+         * @param string|int|null $beforekey If specified, adds before a node with this key,
          *   otherwise adds at end
          * @return navigation_node Added node
          */
@@ -108,9 +108,9 @@ namespace core\navigation {
         /**
          * Fetches a node from this collection.
          *
-         * @param string|int $key The key of the node we want to find.
-         * @param int $type One of navigation_node::TYPE_*.
-         * @return navigation_node|null|false
+         * @param string|int|null $key The key of the node we want to find.
+         * @param ?int $type One of navigation_node::TYPE_*.
+         * @return navigation_node|false
          */
         public function get($key, $type = null)
         {
@@ -123,8 +123,8 @@ namespace core\navigation {
          *
          * Recursive.
          *
-         * @param string|int $key  The key of the node we want to find.
-         * @param int $type  One of navigation_node::TYPE_*.
+         * @param string|int|null $key  The key of the node we want to find.
+         * @param ?int $type  One of navigation_node::TYPE_*.
          * @return navigation_node|false
          */
         public function find($key, $type = null)
@@ -141,7 +141,7 @@ namespace core\navigation {
         /**
          * Fetches all nodes of a given type from this collection
          *
-         * @param string|int $type  node type being searched for.
+         * @param ?int $type  node type being searched for.
          * @return array ordered collection
          */
         public function type($type)
@@ -150,8 +150,8 @@ namespace core\navigation {
         /**
          * Removes the node with the given key and type from the collection
          *
-         * @param string|int $key The key of the node we want to find.
-         * @param int $type
+         * @param string|int|null $key The key of the node we want to find.
+         * @param ?int $type
          * @return bool
          */
         public function remove($key, $type = null)

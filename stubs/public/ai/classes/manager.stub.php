@@ -233,7 +233,7 @@ class manager
     }
     /**
      * Check if an action is available.
-     * Action is available if it is enabled for at least one enabled provider.
+     * An action is available if at least one provider instance is enabled, configured and has the action enabled.
      *
      * @param string $actionclass The fully qualified action class name to be checked.
      * @return bool
