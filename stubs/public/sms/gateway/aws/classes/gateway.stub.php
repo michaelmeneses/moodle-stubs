@@ -24,7 +24,6 @@ namespace smsgateway_aws;
 
 use core_sms\manager;
 use core_sms\message;
-use MoodleQuickForm;
 /**
  * AWS SMS gateway.
  *

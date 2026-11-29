@@ -25,6 +25,7 @@ namespace smsgateway_aws\local\service;
 use core_sms\message_status;
 use smsgateway_aws\helper;
 use smsgateway_aws\local\aws_sms_service_provider;
+use smsgateway_aws\local\sns_client_factory;
 use stdClass;
 /**
  * AWS SNS service provider.
