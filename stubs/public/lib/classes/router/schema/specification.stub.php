@@ -158,10 +158,10 @@ class specification implements \JsonSerializable
     /**
      * Add a header to the shared components section of the specification.
      *
-     * @param header_object $header
+     * @param \core\router\schema\header_object $header
      * @return self
      */
-    protected function add_header(header_object $header): self
+    protected function add_header(\core\router\schema\header_object $header): self
     {
     }
     /**

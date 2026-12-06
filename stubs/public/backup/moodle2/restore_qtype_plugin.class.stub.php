@@ -25,6 +25,24 @@ abstract class restore_qtype_plugin extends restore_plugin
      */
     private $questionanswercacheid = null;
     /**
+     * Whether backup-encoded keys have been added to the current question answer cache.
+     *
+     * @var bool
+     */
+    private bool $questionanswercacheencoded = false;
+    /**
+     * Cached backup XML transformer used to match encoded answer links.
+     *
+     * @var backup_xml_transformer|null
+     */
+    private ?backup_xml_transformer $answertransformer = null;
+    /**
+     * Dedicated link decoder used as a fallback when matching existing question answers.
+     *
+     * @var restore_decode_processor|null
+     */
+    private ?restore_decode_processor $answerdecoder = null;
+    /**
      * @var array List of fields to exclude form hashing during restore.
      */
     protected array $excludedhashfields = [];
@@ -217,6 +235,34 @@ abstract class restore_qtype_plugin extends restore_plugin
      * @return stdClass|array The $data structure with excluded fields removed.
      */
     private static function unset_excluded_fields(stdClass|array $data, array $pathparts): stdClass|array
+    {
+    }
+    /**
+     * Find the existing question_answers.id matching the backup answer text.
+     *
+     * @param string $answertext The answer text from the backup (updated if decoded during fallback).
+     * @return int|null The matching question_answers.id, or null if not found.
+     */
+    private function match_cached_question_answer(string &$answertext): ?int
+    {
+    }
+    /**
+     * Return a cached backup XML transformer for the current target course.
+     *
+     * @return backup_xml_transformer
+     */
+    private function get_answer_xml_transformer(): backup_xml_transformer
+    {
+    }
+    /**
+     * Return a dedicated link decoder populated with all available decode rules.
+     *
+     * Kept separate from the restore plan decoder so repeated answer processing does not
+     * accumulate duplicate rules on the shared plan decoder.
+     *
+     * @return restore_decode_processor
+     */
+    private function get_answer_decoder(): restore_decode_processor
     {
     }
 }

@@ -391,8 +391,10 @@ namespace core\navigation {
         }
         /**
          * Resets the page specific information on this node if it is being unserialised.
+         *
+         * @param array $data Array of object properties.
          */
-        public function __wakeup()
+        public function __unserialize(array $data): void
         {
         }
         /**

@@ -47,10 +47,20 @@ class file_logger extends base_logger
     public function __destruct()
     {
     }
-    public function __sleep()
+    /**
+     * Serialize the object to an array.
+     *
+     * @return array
+     */
+    public function __serialize(): array
     {
     }
-    public function __wakeup()
+    /**
+     * Unserialize object from array.
+     *
+     * @param array $data Array of object properties.
+     */
+    public function __unserialize(array $data): void
     {
     }
     /**

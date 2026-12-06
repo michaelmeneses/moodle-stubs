@@ -73,13 +73,15 @@ class stored_file
      *
      * @return array
      */
-    public function __sleep()
+    public function __serialize(): array
     {
     }
     /**
      * Magic method, called during unserialization.
+     *
+     * @param array $data Array of object properties.
      */
-    public function __wakeup()
+    public function __unserialize(array $data): void
     {
     }
     /**

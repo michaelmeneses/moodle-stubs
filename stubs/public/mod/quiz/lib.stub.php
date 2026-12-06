@@ -769,6 +769,17 @@ function mod_quiz_output_fragment_question_data(array $args): string
 {
 }
 /**
+ * Check that every category in a question bank filter is in the browsed bank, or in a context where the user has $capability.
+ *
+ * @param \core_question\local\bank\question_edit_contexts $contexts contexts of the bank being browsed.
+ * @param array $filter the filter the question bank view will be given.
+ * @param string|null $capability capability that allows a category outside the bank, null to allow none.
+ * @return bool false if the filter names a disallowed category, or the user cannot browse the bank.
+ */
+function mod_quiz_filter_categories_allowed(\core_question\local\bank\question_edit_contexts $contexts, array $filter, ?string $capability = null): bool
+{
+}
+/**
  * Build required parameters for question bank custom view
  *
  * @param array $params the page parameters

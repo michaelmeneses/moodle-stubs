@@ -93,6 +93,8 @@ namespace core {
         protected static $filemap = null;
         /** @var int|float core version. */
         protected static $version = null;
+        /** @var array|null Component caches captured for PHPUnit teardown resets. */
+        protected static $phpunitcachebaseline = null;
         /** @var array list of the files to map. */
         protected static $filestomap = ['lib.php', 'settings.php'];
         /** @var array associative array of PSR-0 namespaces and corresponding paths. */
@@ -184,6 +186,26 @@ namespace core {
          * Please only use it where strictly required.
          */
         public static function reset(bool $fullreset = false): void
+        {
+        }
+        /**
+         * Capture the initial component caches for PHPUnit.
+         */
+        public static function phpunit_init(): void
+        {
+        }
+        /**
+         * Restore the initial component caches after a PHPUnit test.
+         */
+        public static function phpunit_reset(): void
+        {
+        }
+        /**
+         * Return the component caches cleared by a normal reset.
+         *
+         * @return array
+         */
+        private static function get_phpunit_resettable_caches(): array
         {
         }
         /**

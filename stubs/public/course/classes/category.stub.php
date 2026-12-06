@@ -344,6 +344,19 @@ class core_course_category implements renderable, cacheable_object, IteratorAggr
     {
     }
     /**
+     * Get a paging option (offset or limit) as an integer.
+     *
+     * Values too large to be represented as an integer (for example, a float) are capped to PHP_INT_MAX/PHP_INT_MIN
+     * rather than relying on an out-of-range float to integer cast, which is deprecated in PHP 8.5.
+     *
+     * @param array $options Options array
+     * @param string $name Name of the option
+     * @return int The value, or 0 if the option is not set or empty
+     */
+    private static function get_paging_option(array $options, string $name): int
+    {
+    }
+    /**
      * Returns the entry from categories tree and makes sure the application-level tree cache is built
      *
      * The following keys can be requested:
