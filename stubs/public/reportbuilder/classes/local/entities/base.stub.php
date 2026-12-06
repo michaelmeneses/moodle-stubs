@@ -47,7 +47,7 @@ abstract class base
      * simply removing the table from {@see get_default_tables} you can override this method, which will emit developer debug
      *
      * Returns a simple list of table names, ['t1', 't2'] if they have no replacement; or ['t3' => 't1'] if an equivalent
-     * replacement table name exists, where 't3' replaces 't1'
+     * replacement table name exists, where 't3' replaces 't1'. Both forms can be used within the same return structure
      *
      * @return string[]
      */

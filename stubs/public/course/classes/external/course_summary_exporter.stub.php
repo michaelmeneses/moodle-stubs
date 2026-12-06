@@ -20,20 +20,15 @@
 //
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
-/**
- * Class for exporting a course summary from an stdClass.
- *
- * @package    core_course
- * @copyright  2015 Damyon Wiese
- * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- */
 namespace core_course\external;
 
 use renderer_base;
 use moodle_url;
+use stdClass;
 /**
  * Class for exporting a course summary from an stdClass.
  *
+ * @package    core_course
  * @copyright  2015 Damyon Wiese
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -91,10 +86,20 @@ class course_summary_exporter extends \core\external\exporter
     /**
      * Get the course progress percentage.
      *
-     * @param object $course
-     * @return int progress
+     * @param stdClass $course
+     * @return null|float
      */
     public static function get_course_progress($course)
+    {
+    }
+    /**
+     * Get the course progress percentage for given user
+     *
+     * @param stdClass $course
+     * @param int $userid The user to calculate progress for, defaults to the current user
+     * @return null|float
+     */
+    public static function get_course_progress_for_user($course, int $userid = 0)
     {
     }
     /**
