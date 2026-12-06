@@ -81,6 +81,8 @@ namespace core {
         protected static $singletoninstance;
         /** @var stdClass cache of standard plugins */
         protected static ?stdClass $standardplugincache = null;
+        /** @var array|null Plugin manager caches captured for PHPUnit teardown resets. */
+        protected static ?array $phpunitcachebaseline = null;
         /** @var array of raw plugins information */
         protected $pluginsinfo = null;
         /** @var array of raw subplugins information */
@@ -126,6 +128,32 @@ namespace core {
          * @param bool $phpunitreset
          */
         public static function reset_caches($phpunitreset = false)
+        {
+        }
+        /**
+         * Capture the initial plugin manager caches for PHPUnit.
+         */
+        public static function phpunit_init(): void
+        {
+        }
+        /**
+         * Reset plugin manager caches between PHPUnit tests.
+         */
+        public static function phpunit_reset(): void
+        {
+        }
+        /**
+         * Restore the initial plugin manager caches after a PHPUnit test.
+         */
+        public static function phpunit_restore(): void
+        {
+        }
+        /**
+         * Return the plugin manager caches preserved for PHPUnit resets.
+         *
+         * @return array
+         */
+        private static function get_phpunit_resettable_caches(): array
         {
         }
         /**
