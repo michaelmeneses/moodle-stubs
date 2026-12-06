@@ -13,6 +13,7 @@ use DOMDocument;
 use DOMElement;
 use DOMNode;
 use DOMText;
+use PhpOffice\PhpSpreadsheet\Cell\AddressRange;
 use PhpOffice\PhpSpreadsheet\Cell\Coordinate;
 use PhpOffice\PhpSpreadsheet\Cell\DataType;
 use PhpOffice\PhpSpreadsheet\Helper\Dimension as HelperDimension;
@@ -97,6 +98,15 @@ class Ods extends BaseReader
     {
     }
     private function processMergedCells(DOMElement $cellData, string $tableNs, string $type, string $columnID, int $rowID, Spreadsheet $spreadsheet): void
+    {
+    }
+    private static function checkRowsRepeated(int $rowID, int $rowRepeats): void
+    {
+    }
+    private static function checkColumnsRepeated(string $colID, int $colRepeats): void
+    {
+    }
+    private static function checkColumnsRepeatedInt(int $colIndex, int $colRepeats): void
     {
     }
 }

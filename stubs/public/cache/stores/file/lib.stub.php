@@ -173,6 +173,16 @@ class cachestore_file extends store implements key_aware_cache_interface, config
     {
     }
     /**
+     * Purge after test dataroot cleanup without recreating a deleted file store.
+     *
+     * @param string $name Configured store name.
+     * @param \core_cache\config $config The test's cache configuration.
+     * @return bool Whether the store was successfully purged.
+     */
+    public static function purge_for_testing(string $name, \core_cache\config $config): bool
+    {
+    }
+    /**
      * Performs any necessary operation when the file store instance has been created.
      */
     public function instance_created()
