@@ -86,14 +86,10 @@ class data_portfolio_caller extends portfolio_module_caller_base
     {
     }
     /**
-     * Restore the complete serialised state without re-querying the database.
-     *
-     * Calling load_data() here would be slower and would rebuild the records from
-     * the resuming context instead of the user who started the export.
-     *
-     * @param array $data Array of object properties.
+     * @global object
+     * @return bool|void
      */
-    public function __unserialize(array $data): void
+    public function __wakeup()
     {
     }
     /**
